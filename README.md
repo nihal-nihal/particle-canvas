@@ -2,9 +2,9 @@
 
 [Try it on your phone](https://nihal-nihal.github.io/particle-canvas/)
 
-Paint glowing trails that disperse through a moving flow field.
+Write with icy blue particles that slowly disperse.
 
-**Gesture** — Draw with one finger. Hold to gather light. Use the circular arrow to reset.
+**Gesture** — Trace a word or shape on the black screen. Use the circular arrow to reset.
 
 A standalone HTML Canvas study by Nihal Ghotale. Inspired by [Philip Davis’s SwiftUI experiment](https://x.com/philipcdavis/status/1580936584462934016). Independent browser implementation, with no embedded reference footage or third-party runtime.
 

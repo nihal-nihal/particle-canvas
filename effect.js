@@ -1,36 +1,28 @@
-// Emit by distance so a fast sweep leaves a continuous stroke.
-const grains=[];
-let last,clock=0;
-function spray(x,y,amount){
-  for(let i=0;i<amount;i++){
-    const angle=Math.random()*TAU,speed=12+Math.random()*82;
-    grains.push({x,y,vx:cos(angle)*speed,vy:sin(angle)*speed,r:1+Math.random()*3,
-      life:1,hue:wrap(clock*65+x*.32+y*.28+Math.random()*36,360)});
+// Continuous emission along a sampled line, with a quiet decay into dust.
+let last;
+const points=[];
+function ink(x,y){
+  for(let i=0;i<6;i++){
+    const a=Math.random()*TAU,r=Math.random()*5;
+    points.push({x:x+r*cos(a),y:y+r*sin(a),a,life:1,size:Math.random()*1.8+.5});
   }
-  if(grains.length>1250)grains.splice(0,grains.length-1250);
+  if(points.length>5000)points.splice(0,points.length-5000);
 }
-for(let i=0;i<240;i++)spray(190+130*sin(i*.026),246+86*sin(i*.052),2);
-run(380,500,(dt,t)=>{
-  clock=t;
-  box(4,4,372,492,32,'#10111a');
-  c.clip();c.globalCompositeOperation='lighter';
-  if(pointer.down)spray(pointer.x,pointer.y,4);
-  for(let i=grains.length-1;i>=0;i--){
-    const p=grains[i];
-    p.life-=dt*.42;
-    if(p.life<=0){grains.splice(i,1);continue}
-    p.vx+=sin(p.y*.032+t)*dt*50;p.vy+=cos(p.x*.03+t)*dt*50;
-    p.x+=p.vx*dt;p.y+=p.vy*dt;
-    const color='hsl('+p.hue+' 94% 62%)';
-    c.globalAlpha=p.life*.09;dot(p.x,p.y,p.r*3,color);
-    c.globalAlpha=p.life;dot(p.x,p.y,p.r*p.life,color);
+const landscape=innerWidth>innerHeight;
+run(landscape?760:380,landscape?380:760,dt=>{
+  if(pointer.down)ink(pointer.x,pointer.y);
+  for(let i=points.length-1;i>=0;i--){
+    const p=points[i];p.life-=dt*.31;
+    if(p.life<=0){points.splice(i,1);continue}
+    const drift=dt*(1+32*(1-p.life)**4);
+    p.x+=cos(p.a)*drift;p.y+=sin(p.a)*drift;
+    c.globalAlpha=p.life**1.6;
+    dot(p.x,p.y,p.size,'#88cdff');
   }
-  c.globalAlpha=1;
-  if(!grains.length)dot(190,250,8+2*sin(t*4),'#d7c3ff');
 },(event,x,y)=>{
   if(event==='end')return;
   if(event==='start')last={x,y};
-  const n=max(1,Math.ceil(hypot(last.x-x,last.y-y)/3));
-  for(let i=1;i<=n;i++)spray(mix(last.x,x,i/n),mix(last.y,y,i/n),3);
+  const n=Math.ceil(hypot(last.x-x,last.y-y)/1.3)||1;
+  for(let i=1;i<=n;i++)ink(mix(last.x,x,i/n),mix(last.y,y,i/n));
   last={x,y};
 });
