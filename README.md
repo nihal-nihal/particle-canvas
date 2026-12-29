@@ -1,21 +1,15 @@
 # Particle Canvas
 
-[Try it on your phone](https://nihal-nihal.github.io/particle-canvas/)
+I wanted handwriting to linger like a sparkler trail. Draw over my name and watch each stroke fade at its own pace. Give it three quiet seconds and I’ll take the pen back.
 
-Write with icy blue particles that slowly disperse.
+![Preview](poster.jpg)
 
-**Gesture** — Trace a word or shape on the black screen. Use the circular arrow to reset.
+## Try it
 
-A standalone HTML Canvas study by Nihal Ghotale. Inspired by [Philip Davis’s SwiftUI experiment](https://x.com/philipcdavis/status/1580936584462934016). Independent browser implementation, with no embedded reference footage or third-party runtime.
+Draw a few letters. Each stroke fades in its own time. After three seconds of stillness, Nihal writes itself again.
 
-## Run locally
+Run `python3 -m http.server 8000` in this directory and open [localhost:8000](http://localhost:8000/).
 
-Serve this folder with `python3 -m http.server 8080`, then visit http://localhost:8080.
-Use the HTTPS demo on mobile for device sensors where supported. Touch and mouse also work.
+[More experiments by Nihal Ghotale](https://nihal.digital/?view=playground)
 
-- `effect.js` contains the drawing and simulation.
-- `input.js` handles resizing, animation timing and input.
 
-## Preview
-
-[Watch the demo](./demo.mp4)
